@@ -3,6 +3,8 @@ const express = require("express");
 const cors = require("cors");
 const supabase = require("./config/supabase");
 const authRoutes = require("./routes/authRoutes");
+const projectRoutes = require("./routes/projectRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 require("dotenv").config();
 
 const app = express();
@@ -38,6 +40,8 @@ app.get("/api/test-db", async (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/projects", projectRoutes);
+app.use("/api/tasks", taskRoutes);
 
 const PORT = process.env.PORT || 5000;
 
