@@ -322,7 +322,7 @@ const getProjectMembers = async (req, res) => {
 
         const { data: members, error } = await supabase
             .from("project_members")
-            .select("id, role, joined_at, users(id, full_name, email)")
+            .select("id, user_id, role, joined_at, users(id, full_name, email)")
             .eq("project_id", id);
 
         if (error) {
